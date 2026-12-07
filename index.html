@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1d0726">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Chemia 2">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<script src="postep.js"></script>
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<title>Chemia · klasa 2</title>
+<style>
+  :root {
+    --bg: #1d0726; --panel: #2f1139; --line: #5b3366;
+    --paper: #efe6d2; --gold: #f6b4dc; --muted: #cdb2d3;
+    --good: #6aa84f; --mid: #e08a3c; --bad: #c0392b; --read: #5b8fb9; --none: #55395f;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  * { -webkit-tap-highlight-color: rgba(0,0,0,0); }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: radial-gradient(ellipse at 50% -10%, #5a1470 0%, transparent 60%), var(--bg);
+    background-attachment: fixed; color: var(--paper); min-height: 100vh; padding: 0 16px 60px;
+  }
+  @supports (padding: max(0px)) {
+    body { padding-left: max(16px, env(safe-area-inset-left)); padding-right: max(16px, env(safe-area-inset-right)); }
+    header { padding-top: max(52px, calc(env(safe-area-inset-top) + 28px)); }
+  }
+  header { text-align: center; padding: 52px 0 34px; }
+  header .mark { font-family: Georgia, 'Times New Roman', serif; font-size: 3.4rem; line-height: 1; color: var(--gold); letter-spacing: -1px; }
+  header h1 { font-weight: 600; font-size: clamp(1.4rem, 4vw, 2rem); margin-top: 12px; letter-spacing: 1px; }
+  header .sub { color: var(--muted); font-size: 0.9rem; margin-top: 6px; }
+  .wrap { max-width: 980px; margin: 0 auto; }
+  h2.sec { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 2px; color: var(--muted); font-weight: 600; margin: 0 4px 14px; }
+  .shelf { display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+  .book {
+    position: relative; display: block; text-decoration: none; color: inherit;
+    background: linear-gradient(160deg, color-mix(in srgb, var(--c) 16%, var(--panel)), var(--panel) 60%);
+    border: 1px solid var(--line); border-left: 6px solid var(--c); border-radius: 16px; padding: 20px 20px 18px;
+    touch-action: manipulation; transition: transform .18s, border-color .18s;
+  }
+  .book:hover { transform: translateY(-3px); border-color: var(--c); }
+  @media (hover: none) { .book:hover { transform: none; } }
+  .book .top { display: flex; gap: 14px; align-items: center; }
+  .book .ico { font-size: 2rem; width: 54px; height: 54px; flex: none; display: grid; place-items: center; border-radius: 14px;
+    background: color-mix(in srgb, var(--c) 22%, transparent); border: 1px solid color-mix(in srgb, var(--c) 50%, transparent); }
+  .book h3 { font-size: 1.25rem; }
+  .book .src { font-size: 0.75rem; color: var(--muted); margin-top: 3px; }
+  .strip { display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 3px; margin: 18px 0 8px; }
+  .strip i { height: 10px; border-radius: 3px; background: var(--none); }
+  .strip i.read { background: var(--read); } .strip i.weak { background: var(--bad); }
+  .strip i.mid { background: var(--mid); } .strip i.good { background: var(--good); }
+  .nums { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
+  .nums div { background: rgba(0,0,0,0.25); border-radius: 10px; padding: 8px 6px; text-align: center; }
+  .nums b { display: block; font-size: 1.05rem; }
+  .nums span { font-size: 0.64rem; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; }
+  .book.soon { border-style: dashed; border-left-width: 1px; background: none; color: var(--muted); display: grid; place-items: center; text-align: center; min-height: 120px; font-size: 0.85rem; }
+  .next { margin-top: 12px; font-size: 0.82rem; color: var(--muted); }
+  .next b { color: var(--paper); }
+  .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 0.72rem; color: var(--muted); margin: 22px 4px 0; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+  footer { text-align: center; color: var(--muted); font-size: 0.75rem; margin-top: 36px; line-height: 1.8; }
+  #offline { display: inline-block; padding: 4px 12px; border-radius: 20px; border: 1px solid var(--line); }
+  #offline.ok { color: var(--good); border-color: color-mix(in srgb, var(--good) 50%, transparent); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="mark">Ch</div>
+  <h1>Chemia · klasa 2</h1>
+  <div class="sub">liceum, zakres podstawowy · materiały do kartkówek i sprawdzianów</div>
+</header>
+
+<div class="wrap">
+  <h2 class="sec">Działy</h2>
+  <div class="shelf" id="shelf"></div>
+  <div class="legend">
+    <span><i style="background:var(--none)"></i>nie ruszone</span>
+    <span><i style="background:var(--bad)"></i>słabo</span><span><i style="background:var(--mid)"></i>średnio</span><span><i style="background:var(--good)"></i>opanowane</span>
+  </div>
+  <footer>
+    <span id="offline">Tryb offline: sprawdzam…</span><br>
+    Postęp zapisuje się w tej przeglądarce, osobno na każdym urządzeniu.
+  </footer>
+</div>
+
+<script>
+/* Nowy dział = nowy wpis tutaj + folder z plikami. Kolejność: od najnowszego.
+   Aplikacja działu zapisuje pod kluczem id: { lv: [poziom 0–100 dla każdego tematu], n: liczba odpowiedzi } */
+const DZIALY = [
+  { id: 'chem2_stopnie_utlenienia', folder: 'stopnie_utlenienia/', title: 'Stopnie utlenienia', emoji: '⚗️', color: '#b04fc4',
+    src: 'wyznaczanie w związkach i jonach', topics: 6 },
+];
+
+function render() {
+  document.getElementById('shelf').innerHTML = DZIALY.map(d => {
+    let s = null;
+    try { s = JSON.parse(localStorage.getItem(d.id)); } catch (e) {}
+    const lv = Array.from({ length: d.topics }, (_, i) => Number(s && Array.isArray(s.lv) && s.lv[i]) || 0), n = Number(s && s.n) || 0;
+    const cls = v => !n || !v ? 'none' : v < 50 ? 'weak' : v < 80 ? 'mid' : 'good';
+    return `<a class="book" style="--c:${d.color}" href="${d.folder}index.html">
+      <div class="top"><div class="ico">${d.emoji}</div><div><h3>${d.title}</h3><div class="src">${d.src}</div></div></div>
+      <div class="strip" style="--n:${d.topics}">${lv.map(v => `<i class="${cls(v)}"></i>`).join('')}</div>
+      <div class="nums" style="grid-template-columns:repeat(3,1fr)">
+        <div><b>${Math.round(lv.reduce((a, b) => a + b, 0) / d.topics)}%</b><span>średnio</span></div>
+        <div><b>${lv.filter(v => v >= 80).length}/${d.topics}</b><span>opanow.</span></div>
+        <div><b>${n}</b><span>odpowiedzi</span></div>
+      </div>
+      <div class="next">${n ? 'Kontynuuj →' : '<b>Zacznij</b>: od zera, reguły, trening, kartkówka →'}</div>
+    </a>`;
+  }).join('') + '<div class="book soon">Kolejny dział pojawi się tutaj</div>';
+}
+
+function offlineStatus() {
+  const el = document.getElementById('offline');
+  if (!('serviceWorker' in navigator) || !/^https?:$/.test(location.protocol)) { el.textContent = 'Tryb offline działa po publikacji na GitHub Pages'; return; }
+  navigator.serviceWorker.ready.then(() => { el.textContent = '✓ Dostępne bez internetu'; el.className = 'ok'; });
+}
+
+render(); offlineStatus();
+window.addEventListener('focus', render);
+window.addEventListener('pageshow', render);
+</script>
+</body>
+</html>

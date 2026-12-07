@@ -1,0 +1,31 @@
+{
+  "name": "Chemia · klasa 2",
+  "short_name": "Chemia 2",
+  "description": "Aplikacje do nauki chemii: wyjaśnienia od zera, trening i próbne kartkówki.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#3c0b4c",
+  "theme_color": "#3c0b4c",
+  "lang": "pl",
+  "icons": [
+    {
+      "src": "icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

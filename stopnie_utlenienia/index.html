@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Stopnie utlenienia</title>
+<meta name="claude:search" content="Aplikacja do nauki chemii dla 2 klasy liceum: wyznaczanie stopni utlenienia w związkach i jonach. Symbole pierwiastków mają wyskakujące opisy. Uczeń czyta wprowadzenie od zera z rysunkami, ogląda rachunek ładunków, czyta reguły, ćwiczy na losowanych wzorach z wyjaśnieniem błędów i rozwiązuje próbną kartkówkę. Fioletowa strona w kolorach związków manganu.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#3c0b4c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Chemia 2">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icon-180.png">
+<link rel="icon" href="../icon-180.png">
+<script src="../postep.js" data-dzial="chem2_stopnie_utlenienia"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@400;600;800&family=STIX+Two+Text:wght@500;700&display=swap">
+<style>
+/* VOICE nauka wieczorem przed kartkówką: spokojnie i konkretnie
+   IDEA mangan: jeden pierwiastek, cztery stopnie utlenienia, cztery kolory
+   PICTURE rachunek ładunków: plusy i minusy ułożone jeden pod drugim
+   COLOUR fiolet manganianu(VII), róż Mn2+, zieleń manganianu(VI), biel
+   TYPE Sofia Sans + STIX Two Text do wzorów
+   LAYOUT tytuł, rachunek na całą szerokość, potem reguły, trening, kartkówka */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b0a21);--ink:light-dark(#260a2e,#f8eaf6);--soft:light-dark(#fbeaf5,#301239);--line:light-dark(#dfbfd8,#633a6d);--vio:light-dark(#5a1470,#e9a5e0);--on:light-dark(#fff,#260a2e);--nm:light-dark(#8a1a9c,#f0a8ea);--met:light-dark(#0f6a52,#86dfc0);--ok:light-dark(#14683f,#8fe0b6);--okbg:light-dark(#dcf5e7,#123d2a);--bad:light-dark(#98340f,#ffb898);--badbg:light-dark(#ffe9df,#4a2012)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Sofia Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0;text-wrap:balance;letter-spacing:-.01em}h1{font-size:clamp(32px,5vw,48px)}h2{font-size:32px;margin-bottom:14px}h3{font-size:20px}
+p{margin:0 0 12px;max-width:68ch}
+.band{padding:clamp(28px,4vw,52px) max(5vw,16px)}.in{max-width:1080px;margin:auto}
+button,select{font:600 16px/1.2 "Sofia Sans",system-ui,sans-serif;min-height:44px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 14px;cursor:pointer;touch-action:manipulation}
+select{font-size:16px!important}
+button[aria-pressed=true],.go{background:var(--vio);border-color:var(--vio);color:var(--on)}
+:focus-visible{outline:3px solid #35a872;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.fx{font-family:"STIX Two Text",Georgia,serif;font-weight:500;display:inline-flex;align-items:flex-end;white-space:nowrap;line-height:1.1}
+.fx .a{display:inline-flex;flex-direction:column;align-items:center}.fx .a i{font:800 .4em/1.5 "Sofia Sans",sans-serif;min-height:1.5em;padding:0 .2em}
+.fx sub,.fx sup{font-size:.58em;line-height:1;vertical-align:baseline}.fx sub{transform:translateY(.25em)}.fx sup{align-self:flex-end;transform:translateY(-.9em)}
+dfn{font-style:normal;cursor:help}
+.sy{font-family:"STIX Two Text",Georgia,serif;font-weight:700;font-size:1.06em;color:var(--nm);text-decoration:underline dotted 1.5px;text-underline-offset:3px}.sy.met{color:var(--met)}
+.nz{text-decoration:underline dotted 1.5px var(--line);text-underline-offset:3px}
+.hero .sy,.fx .sy{color:inherit}.fx .sy{font:inherit;text-decoration:none}.cells .sy{text-decoration:none}
+dfn:hover{background:color-mix(in srgb,#35a872 28%,transparent);border-radius:3px}
+svg [data-el]{cursor:help}
+#tip{position:fixed;z-index:20;width:min(300px,calc(100vw - 24px));background:var(--bg);color:var(--ink);border:2px solid var(--vio);border-radius:12px;padding:14px 16px;box-shadow:0 8px 24px #260a2e55;pointer-events:none;font-size:15px;line-height:1.35}
+#tip[hidden]{display:none}#tip header{display:flex;gap:12px;align-items:center;margin-bottom:8px}#tip header b{font:700 40px/1 "STIX Two Text",Georgia,serif;color:var(--nm)}#tip header b.met{color:var(--met)}#tip header strong{display:block;font-size:20px}
+#tip table{width:100%;border-collapse:collapse}#tip td{padding:3px 0;border-top:1px solid var(--line);vertical-align:top}#tip td+td{text-align:right;font-weight:600;padding-left:10px}#tip p{margin:8px 0 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+nav{padding-top:env(safe-area-inset-top,0px)!important;position:sticky;top:0;z-index:5;background:#3c0b4c;padding:0 max(5vw,16px)}
+nav div{display:flex;max-width:1080px;margin:auto;gap:clamp(12px,3vw,28px);overflow-x:auto}
+nav a{color:#fff;text-decoration:none;font-weight:600;padding:12px 0;flex:none}
+@media(max-width:480px){nav div{gap:0;justify-content:space-between}nav a{font-size:14px}}
+.hero{background:#5a1470;color:#fff}
+.hero p{color:#fbe3f5}.start{display:inline-block;background:#f6b4dc;color:#260a2e;font-weight:800;text-decoration:none;padding:11px 16px;border-radius:8px;margin:4px 0}.hero h1{margin-bottom:10px}
+.hero button{background:transparent;color:#fff;border-color:#b77cc6}
+.hero button[aria-pressed=true]{background:#fff;color:#3c0b4c;border-color:#fff}
+.hero .row .fx .a i{display:none}
+#big{margin:20px 0 14px;display:flex;flex-wrap:wrap;align-items:flex-end;gap:6px 24px}
+#big .fx{font-size:clamp(52px,10vw,80px)}#big .q i{color:#ffd3ee}
+#big b{font-size:20px;padding-bottom:12px}
+.bal{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;align-items:center}
+.bal>span{font-weight:800;font-size:24px;width:20px;text-align:center}
+.cells{display:grid;gap:3px;height:52px}
+.cells span{border-radius:5px;display:grid;place-items:center;font-weight:800;font-size:15px;color:#260a2e;overflow:hidden;white-space:nowrap}
+.p{background:#f6b4dc}.m{background:#93dbb7}.cells .ask{background:#fff}.cells .left{border:2px dashed #fff;color:#fff}
+#steps{margin:16px 0 0;padding-left:22px}#steps li{margin:4px 0}
+</style>
+<nav aria-label="Części"><div><a href="../index.html" aria-label="Wszystkie działy">←</a><a href="#rachunek">Rachunek</a><a href="#od-zera">Od zera</a><a href="#reguly">Reguły</a><a href="#trening">Trening</a><a href="#kartkowka">Kartkówka</a></div></nav>
+<header class="band hero" id="rachunek"><div class="in">
+<h1>Stopnie utlenienia: plusy i minusy muszą się zgadzać</h1>
+<p>W związku suma wynosi 0. W jonie tyle, ile jego ładunek. Wybierz wzór i zobacz rachunek.</p>
+<p><a class="start" href="#od-zera">Widzisz to pierwszy raz? Zacznij od zera</a></p>
+<div class="row" id="pick"></div>
+<div aria-live="polite"><div id="big"></div><div class="bal" id="bal"></div><ol id="steps"></ol></div>
+</div></header>
+
+<style>
+.z{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:12px 40px;align-items:center;padding:26px 0;border-top:1px solid var(--line)}
+.z h3{font-size:24px;margin-bottom:10px}.z p:last-child{margin:0}
+.z svg{width:100%;max-width:440px;display:block;margin:auto}.z svg text{font:600 15px "Sofia Sans",sans-serif;fill:var(--ink);text-anchor:middle}.z svg .s{font:700 26px "STIX Two Text",Georgia,serif;fill:#260a2e}.z svg .v{font-weight:800;font-size:19px}
+.z table{width:100%;border-collapse:collapse}.z td,.z th{padding:8px 10px 8px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.z td:first-child{font-weight:800;white-space:nowrap}
+.calc{background:var(--soft);border-radius:10px;padding:16px 18px 16px 38px;margin:0}.calc li{margin:7px 0}
+.chk{padding:14px 0;border-bottom:1px solid var(--line)}.chk p{margin:0 0 8px;font-weight:600}.chk .out{font-weight:400;margin:8px 0 0}
+#els button b{font:700 20px "STIX Two Text",Georgia,serif;color:var(--nm);margin-right:6px}#els button b.met{color:var(--met)}
+.gl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 40px;margin:14px 0 0}.gl dt{font-weight:800}.gl dd{margin:0}
+@media(max-width:700px){.z,.gl{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="od-zera"><div class="in">
+<h2>Od zera: o co tu w ogóle chodzi</h2>
+<p>Nie musisz nic wiedzieć z chemii. Czytaj po kolei, każdy krok korzysta z poprzedniego. Zajmie to około 10 minut.</p>
+<p>Podkreślone symbole i nazwy pierwiastków mają opis. Najedź na nie myszą, a na telefonie lub tablecie dotknij. <b style="color:var(--nm)">Fioletowe</b> symbole to niemetale, <b style="color:var(--met)">zielone</b> to metale.</p>
+
+<div class="z"><div><h3>1. Atom ma plusy i minusy</h3>
+<p>Wszystko jest zbudowane z atomów. W środku atomu jest jądro z ładunkami dodatnimi (+). Wokół niego są <b>elektrony</b>, a każdy ma ładunek ujemny (−1).</p>
+<p>Zwykły atom ma tyle samo plusów co minusów, więc razem wychodzi 0.</p>
+<p>Rodzaj atomu to <b>pierwiastek</b>. Każdy ma swój symbol: H to wodór, O to tlen, S to siarka, Na to sód. Jeden symbol zaczyna się zawsze wielką literą, więc Na to jeden pierwiastek, a nie dwa.</p></div>
+<svg viewBox="0 0 360 190" role="img" aria-label="Atom litu: trzy plusy w jądrze i trzy elektrony wokół"><circle cx="130" cy="95" r="80" fill="none" stroke="var(--line)" stroke-width="2"/><circle cx="130" cy="95" r="48" fill="none" stroke="var(--line)" stroke-width="2"/><circle cx="130" cy="95" r="26" fill="#f6b4dc"/><text class="v" x="130" y="102" style="fill:#260a2e">+3</text><g fill="#35a872"><circle cx="130" cy="47" r="9"/><circle cx="130" cy="143" r="9"/><circle cx="210" cy="95" r="9"/></g><text x="290" y="60">jądro: +3</text><text x="290" y="86">3 elektrony: −3</text><text class="v" x="290" y="120">razem: 0</text><text x="290" y="146">(atom litu)</text></svg></div>
+
+<div class="z"><div><h3>2. Jak przeczytać wzór</h3>
+<p>Wzór to lista zakupów: mówi, jakie atomy są w środku i ile ich jest.</p>
+<p><b>Mała cyfra na dole</b> dotyczy symbolu tuż przed nią. Gdy cyfry nie ma, atom jest jeden. H₂SO₄ to 2 atomy wodoru, 1 siarki i 4 tlenu.</p>
+<p><b>Cyfra za nawiasem</b> mnoży wszystko w nawiasie.</p>
+<p><b>Mały znak u góry</b> to ładunek całości. Gdy go nie ma, całość ma ładunek 0.</p></div>
+<table><thead><tr><th>Wzór</th><th>Co jest w środku</th></tr></thead><tbody><tr><td>H₂O</td><td>2 × H, 1 × O</td></tr><tr><td>CO₂</td><td>1 × C, 2 × O</td></tr><tr><td>Ca(OH)₂</td><td>1 × Ca, 2 × O, 2 × H</td></tr><tr><td>Ca(NO₃)₂</td><td>1 × Ca, 2 × N, 6 × O</td></tr><tr><td>SO₄²⁻</td><td>1 × S, 4 × O, a całość ma ładunek −2</td></tr></tbody></table></div>
+
+<div class="z"><div><h3>3. Skąd bierze się plus albo minus</h3>
+<p>Atomy łączą się dzięki elektronom z zewnętrznej warstwy. Większość dąży do tego, żeby mieć ich tam 8. Jedne łatwiej swoje elektrony oddają, inne zabierają cudze.</p>
+<p>Sód ma na zewnątrz 1 elektron i łatwo go oddaje. Chlor ma 7 i brakuje mu jednego. Sód oddaje, chlor bierze i powstaje sól kuchenna, NaCl.</p>
+<p><b>Uwaga, tu łatwo się pomylić:</b> elektron jest ujemny. Kto go <b>oddał</b>, stracił minus, więc jest na <b>plusie</b>. Kto go <b>dostał</b>, jest na <b>minusie</b>.</p></div>
+<svg viewBox="0 0 360 200" role="img" aria-label="Sód oddaje jeden elektron chlorowi: sód ma plus jeden, chlor minus jeden"><circle cx="85" cy="90" r="42" fill="#f6b4dc"/><circle cx="275" cy="90" r="50" fill="#93dbb7"/><text class="s" x="85" y="99">Na</text><text class="s" x="275" y="99">Cl</text><path d="M122 55Q175 8 226 46" fill="none" stroke="var(--ink)" stroke-width="2.5"/><path d="M230 50l-13-2 8-10z" fill="var(--ink)"/><circle cx="175" cy="30" r="10" fill="#35a872"/><text x="175" y="66">elektron</text><text x="85" y="160">oddał 1</text><text class="v" x="85" y="184">+1, czyli +I</text><text x="275" y="160">dostał 1</text><text class="v" x="275" y="184">−1, czyli −I</text></svg></div>
+
+<div class="z"><div><h3>4. Stopień utlenienia, czyli wynik przeciągania liny</h3>
+<p>Często atom nie oddaje elektronu całkiem. Dwa atomy mają go wspólnie, ale jeden ciągnie mocniej. Tę siłę przyciągania nazywa się <b>elektroujemnością</b>. Najmocniej ciągnie fluor, zaraz za nim tlen. Metale ciągną słabo.</p>
+<p>Żeby łatwo liczyć, chemicy umówili się: <b>udajemy, że silniejszy zabrał elektron w całości</b>. Ładunek, który wtedy wychodzi na jednym atomie, to jego <b>stopień utlenienia</b>.</p>
+<p>W wodzie tlen ciągnie mocniej niż wodór. Od każdego z dwóch wodorów „zabiera” po jednym elektronie. Tlen ma więc −2, a każdy wodór +1.</p></div>
+<svg viewBox="0 0 360 200" role="img" aria-label="Woda: tlen zabiera po jednym elektronie od dwóch atomów wodoru"><circle cx="60" cy="90" r="32" fill="#f6b4dc"/><circle cx="300" cy="90" r="32" fill="#f6b4dc"/><circle cx="180" cy="90" r="48" fill="#93dbb7"/><text class="s" x="60" y="99">H</text><text class="s" x="300" y="99">H</text><text class="s" x="180" y="99">O</text><g stroke="var(--ink)" stroke-width="3"><path d="M96 90h22"/><path d="M264 90h-22"/></g><g fill="var(--ink)"><path d="M128 90l-12-7v14z"/><path d="M232 90l12-7v14z"/></g><text x="180" y="22">strzałka: dokąd idzie elektron</text><text class="v" x="60" y="160">+I</text><text class="v" x="180" y="168">−II</text><text class="v" x="300" y="160">+I</text><text x="180" y="194">(+1) + (−2) + (+1) = 0</text></svg></div>
+
+<div class="z"><div><h3>5. Jak się to zapisuje</h3>
+<p>Stopień utlenienia pisze się nad symbolem, zwykle cyfrą rzymską i zawsze ze znakiem. Dotyczy <b>jednego</b> atomu, nawet jeśli w cząsteczce jest ich kilka.</p>
+<p>Do liczenia zamieniasz go na zwykłą liczbę: −II to −2, a +VI to +6.</p></div>
+<table><tbody><tr><td>I = 1</td><td><b>II = 2</b></td><td><b>III = 3</b></td></tr><tr><td>IV = 4</td><td><b>V = 5</b></td><td><b>VI = 6</b></td></tr><tr><td>VII = 7</td><td colspan="2">zero zapisujesz jako 0</td></tr></tbody></table></div>
+
+<div class="z"><div><h3>6. Skąd wzięły się reguły</h3>
+<p>Reguły nie są przypadkowe. Mówią, ile elektronów dany atom zwykle oddaje albo zabiera.</p>
+<p><b>Grupa</b> to kolumna w układzie okresowym. Metale z grupy 1 mają na zewnątrz 1 elektron, a z grupy 2 mają dwa.</p>
+<p>Gdy łączą się dwa takie same atomy, na przykład w O₂, ciągną równie mocno. Nikt nic nie zabiera, więc wychodzi 0. Tak samo jest w kawałku czystego żelaza.</p></div>
+<table><thead><tr><th>Atom</th><th>Dlaczego tyle</th></tr></thead><tbody><tr><td>Na, K: +I</td><td>oddają swój 1 elektron</td></tr><tr><td>Mg, Ca: +II</td><td>oddają 2</td></tr><tr><td>Al: +III</td><td>oddaje 3</td></tr><tr><td>H: +I</td><td>ma tylko 1 i zwykle go traci</td></tr><tr><td>O: −II</td><td>ma 6, do ośmiu brakuje mu 2</td></tr><tr><td>F: −I</td><td>ma 7, brakuje mu 1</td></tr></tbody></table></div>
+
+<div class="z"><div><h3>7. Dlaczego suma musi się zgadzać</h3>
+<p>Elektrony nie znikają. Jeśli jeden atom coś oddał, inny to dostał. Dlatego w całej cząsteczce plusy i minusy znoszą się do <b>zera</b>.</p>
+<p><b>Jon</b> to atom lub grupa atomów, która ma o kilka elektronów za dużo albo za mało. SO₄²⁻ ma dwa dodatkowe elektrony, więc suma nie wynosi 0, tylko <b>−2</b>.</p>
+<p>To cała sztuczka tego tematu: znasz większość atomów z reguł, a brakujący wyliczasz z sumy.</p></div>
+<ol class="calc"><li><b>Pytanie: ile ma węgiel w CO₂?</b></li><li>Atomy: 1 węgiel i 2 tleny.</li><li>Tlen znasz z reguły: −2.</li><li>Dwa tleny razem: 2 × (−2) = −4.</li><li>Ile dodać do −4, żeby wyszło 0? <b>+4</b>.</li><li>Węgiel jest jeden, więc ma <b>+IV</b>.</li></ol></div>
+
+<div class="z"><div><h3>8. Dwa trudniejsze przykłady, powoli</h3>
+<p>Niewiadomą oznacza się literą x. „x + (−4) = 0” to to samo pytanie co przed chwilą: ile dodać do −4, żeby wyszło 0.</p>
+<p>W H₂SO₄ z reguł znasz wodór i tlen. Szukasz siarki.</p>
+<p>W Fe₂O₃ szukane atomy żelaza są dwa, więc na końcu dzielisz wynik na dwa. Stopień utlenienia podajesz dla jednego atomu.</p></div>
+<div><ol class="calc"><li><b>H₂SO₄, szukasz S</b></li><li>Dwa wodory: 2 × (+1) = +2.</li><li>Cztery tleny: 4 × (−2) = −8.</li><li>Razem: +2 − 8 = −6.</li><li>Do zera brakuje +6, więc S ma <b>+VI</b>.</li></ol>
+<ol class="calc" style="margin-top:12px"><li><b>Fe₂O₃, szukasz Fe</b></li><li>Trzy tleny: 3 × (−2) = −6.</li><li>Do zera brakuje +6 na dwa żelaza.</li><li>6 : 2 = 3, więc Fe ma <b>+III</b>.</li></ol></div></div>
+
+<div class="z"><div><h3>9. Wyjątki też mają sens</h3>
+<p><b>H₂O₂ (nadtlenek).</b> Dwa tleny są połączone ze sobą i ciągną równie mocno, więc między nimi jest remis. Każdy zabiera elektron tylko jednemu wodorowi. Stąd −I zamiast −II.</p>
+<p><b>NaH (wodorek metalu).</b> Wodór ciągnie mocniej niż sód, więc tym razem to on zabiera elektron i ma −I.</p>
+<p><b>OF₂.</b> Fluor ciągnie mocniej nawet od tlenu. Dwa fluory zabierają mu po jednym elektronie, więc tlen ma +II.</p></div>
+<svg viewBox="0 0 360 150" role="img" aria-label="Nadtlenek wodoru: między dwoma atomami tlenu jest remis, każdy zabiera elektron jednemu wodorowi"><circle cx="36" cy="70" r="26" fill="#f6b4dc"/><circle cx="324" cy="70" r="26" fill="#f6b4dc"/><circle cx="130" cy="70" r="34" fill="#93dbb7"/><circle cx="230" cy="70" r="34" fill="#93dbb7"/><text class="s" x="36" y="79">H</text><text class="s" x="324" y="79">H</text><text class="s" x="130" y="79">O</text><text class="s" x="230" y="79">O</text><g stroke="var(--ink)" stroke-width="3"><path d="M65 70h18"/><path d="M295 70h-18"/><path d="M167 70h26"/></g><g fill="var(--ink)"><path d="M93 70l-12-7v14z"/><path d="M267 70l12-7v14z"/></g><text x="180" y="22">remis</text><text class="v" x="36" y="134">+I</text><text class="v" x="130" y="134">−I</text><text class="v" x="230" y="134">−I</text><text class="v" x="324" y="134">+I</text></svg></div>
+
+<div style="border-top:1px solid var(--line);padding-top:26px"><h3 style="font-size:24px">Sprawdź, czy to rozumiesz</h3><div id="chk"></div>
+<h3 style="font-size:24px;margin-top:32px">Słówka, które mogą paść na lekcji</h3>
+<dl class="gl"><div><dt>Cząsteczka</dt><dd>Kilka połączonych atomów, np. H₂O.</dd></div><div><dt>Związek chemiczny</dt><dd>Substancja z co najmniej dwóch różnych pierwiastków. CO₂ jest związkiem, O₂ nie.</dd></div><div><dt>Stan wolny</dt><dd>Pierwiastek niepołączony z żadnym innym, np. Fe, O₂.</dd></div><div><dt>Kation i anion</dt><dd>Kation to jon dodatni (Na⁺), anion to jon ujemny (Cl⁻).</dd></div><div><dt>Tlenek</dt><dd>Związek tlenu z jednym innym pierwiastkiem, np. CO₂, Fe₂O₃.</dd></div><div><dt>Kwas</dt><dd>W szkolnych wzorach zwykle zaczyna się od H, np. HCl, H₂SO₄.</dd></div><div><dt>Wodorotlenek</dt><dd>Metal z grupą OH, np. NaOH, Ca(OH)₂.</dd></div><div><dt>Sól</dt><dd>Zwykle metal połączony z resztą kwasu, np. NaCl, CaCO₃.</dd></div><div><dt>Elektrony walencyjne</dt><dd>Elektrony, którymi atom łączy się z innymi. Zwykle to te z zewnętrznej warstwy.</dd></div><div><dt>Liczba w nazwie</dt><dd>Tlenek żelaza(III) znaczy, że żelazo ma tu +III. Nazwa często podaje gotową odpowiedź.</dd></div></dl>
+<h3 style="font-size:24px;margin-top:32px">Pierwiastki z tego tematu</h3><div class="row" id="els" style="margin-top:12px"></div>
+<p style="margin-top:26px">Teraz tabela reguł poniżej powinna wyglądać znajomo. W treningu zacznij od „Dwa pierwiastki”.</p></div>
+</div></section>
+
+<style>
+.rules{width:100%;border-collapse:collapse}.rules td,.rules th{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--line)}
+.rules td:nth-child(2){font-weight:800;white-space:nowrap;color:var(--vio)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:30px}
+.def{background:var(--soft);padding:16px 18px;border-radius:10px;margin-bottom:22px}.def p:last-child{margin:0}
+.two ul{padding-left:20px;margin:10px 0 0}.two li{margin:8px 0}
+.mn{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:12px;border-radius:10px;overflow:hidden}
+.mn div{padding:34px 10px 12px;font-weight:600;font-size:15px;line-height:1.3}.mn b{display:block;font-size:24px}
+@media(max-width:640px){.two{grid-template-columns:minmax(0,1fr)}.mn div{padding:24px 7px 10px;font-size:14px}}
+</style>
+<section class="band" id="reguly"><div class="in">
+<h2>Reguły, z których liczysz wszystko</h2>
+<div class="def"><p><b>Definicja.</b> Stopień utlenienia pierwiastka to ładunek, jaki miałby jego atom, gdyby wszystkie wiązania w cząsteczce lub jonie były jonowe.</p><p>To ładunek umowny. Zapisujesz go ze znakiem, zwykle cyfrą rzymską nad symbolem: −II to minus dwa, +VI to plus sześć.</p></div>
+<p>Idź od góry. Gdy dwie reguły się kłócą, wygrywa wyższa.</p>
+<table class="rules"><thead><tr><th>Co widzisz</th><th>Stopień</th><th>Przykłady</th></tr></thead><tbody>
+<tr><td>Pierwiastek w stanie wolnym</td><td>0</td><td>Fe, O₂, Cl₂, S₈</td></tr>
+<tr><td>Jon z jednego atomu</td><td>= ładunek</td><td>Na⁺: +I, S²⁻: −II</td></tr>
+<tr><td>Fluor w związkach</td><td>−I</td><td>HF, OF₂</td></tr>
+<tr><td>Metale grupy 1 (Li, Na, K)</td><td>+I</td><td>NaCl, K₂O</td></tr>
+<tr><td>Metale grupy 2 (Mg, Ca, Ba)</td><td>+II</td><td>CaO, MgCl₂</td></tr>
+<tr><td>Glin</td><td>+III</td><td>Al₂O₃</td></tr>
+<tr><td>Wodór</td><td>+I</td><td>H₂O, HCl; w wodorkach metali −I</td></tr>
+<tr><td>Tlen</td><td>−II</td><td>H₂O, CO₂; w nadtlenkach −I, w OF₂ +II</td></tr>
+<tr><td>Chlor, brom, jod w solach i kwasach beztlenowych</td><td>−I</td><td>HCl, FeCl₂, KBr</td></tr>
+<tr><td>Cała reszta</td><td>x z sumy</td><td>S w H₂SO₄, Mn w KMnO₄</td></tr>
+</tbody></table>
+<div class="two">
+<div><h3>Trzy wyjątki do zapamiętania</h3><ul>
+<li><b>Nadtlenki</b> (H₂O₂, Na₂O₂, BaO₂): tlen ma −I.</li>
+<li><b>Wodorki metali</b> (NaH, CaH₂): wodór ma −I.</li>
+<li><b>OF₂</b>: tlen ma +II, bo fluor zawsze ma −I.</li></ul>
+<p style="margin-top:10px">Nie musisz ich zgadywać: wpisz najpierw metal albo fluor, a reszta wyjdzie z sumy.</p></div>
+<div><h3>Na czym najczęściej traci się punkty</h3><ul>
+<li><b>Brak dzielenia.</b> W K₂Cr₂O₇ na dwa atomy chromu przypada +12, więc jeden ma +VI.</li>
+<li><b>Zero zamiast ładunku.</b> W SO₄²⁻ suma to −2.</li>
+<li><b>Nawias.</b> W Ca(NO₃)₂ są 2 atomy azotu i 6 atomów tlenu.</li>
+<li><b>Mylenie zapisu.</b> Ładunek jonu: 2−. Stopień utlenienia: −II.</li></ul></div>
+</div>
+<h3 style="margin-top:32px">Ten sam pierwiastek może mieć różne stopnie utlenienia</h3>
+<p style="margin-top:6px">Mangan przy każdym z nich ma w swoich związkach inny kolor.</p>
+<div class="mn"><div style="background:#f9d5e8;color:#260a2e"><b>+II</b>Mn²⁺<br>różowy</div><div style="background:#4b2c1a;color:#fff"><b>+IV</b>MnO₂<br>brunatny</div><div style="background:#12623d;color:#fff"><b>+VI</b>MnO₄²⁻<br>zielony</div><div style="background:#6d1688;color:#fff"><b>+VII</b>MnO₄⁻<br>fioletowy</div></div>
+</div></section>
+
+<style>
+#trening{background:var(--soft)}
+.tr{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:32px;align-items:start}
+.card{background:var(--bg);border-radius:14px;padding:clamp(18px,3vw,30px)}
+.card .fx{font-size:clamp(46px,8vw,68px)}.card .q{color:var(--vio)}
+#ans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:18px}#ans button{font-size:22px;min-height:58px;padding:6px}
+button.good{background:var(--okbg);border-color:var(--ok);color:var(--ok);opacity:1}button.wrong{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+button:disabled{cursor:default}
+.fb{margin-top:16px;padding:14px 16px;border-radius:10px}.fb.y{background:var(--okbg)}.fb.n{background:var(--badbg)}.fb ol{margin:6px 0 0;padding-left:20px}.fb p{margin:0 0 4px}
+.lv{display:block;width:100%;text-align:left;margin-bottom:8px}.lv span{display:flex;justify-content:space-between;gap:8px}
+.lv u{display:block;height:6px;border-radius:3px;background:var(--line);margin-top:7px;overflow:hidden}.lv u s{display:block;height:100%;background:#35a872}
+@media(max-width:700px){.tr{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){#ans{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band" id="trening"><div class="in">
+<h2>Trening</h2><p>Wzory są losowane, częściej z tego, co idzie słabiej. Po błędzie zobaczysz, skąd się wziął, a wzór wróci za chwilę.</p>
+<div class="tr"><div class="card"><div id="task"></div><div id="ans"></div><div id="fb" aria-live="polite"></div></div>
+<div><div id="lvls"></div><button id="reset">Wyzeruj postęp</button></div></div>
+</div></section>
+
+<style>
+.t{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:10px 20px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.t .fx{font-size:36px}.t .fx .a i{display:none}
+.t label{display:inline-flex;align-items:center;gap:6px;font-weight:800}.t .res{grid-column:1/-1;margin:0}
+.t.y .res{color:var(--ok)}.t.n .res{color:var(--bad)}
+#score{font-size:20px;margin-top:18px}#score b{font-size:40px;display:block;line-height:1.1}
+@media(max-width:560px){.t{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="kartkowka"><div class="in">
+<h2>Próbna kartkówka</h2>
+<p>12 punktów, około 15 minut, bez zaglądania do reguł. Podaj stopnie utlenienia wszystkich pierwiastków. Punkt jest za cały poprawny wzór.</p>
+<div id="quiz"></div>
+<div id="score" aria-live="polite"></div>
+<div class="row" style="margin-top:18px"><button class="go" id="check">Sprawdź</button><button id="again">Nowy zestaw</button></div>
+</div></section>
+
+<div id="tip" role="tooltip" hidden></div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const CATS=['Pierwiastki i jony proste','Dwa pierwiastki','Kwasy i sole','Jony złożone','Wzory z nawiasem','Wyjątki'];
+// wzór | ładunek | nazwa | pytany pierwiastek | stopnie utlenienia
+const RAW=[
+`O2|0|tlen|O|O0;Fe|0|żelazo|Fe|Fe0;Cl2|0|chlor|Cl|Cl0;S8|0|siarka|S|S0;P4|0|fosfor biały|P|P0;Na|1|kation sodu|Na|Na1;Al|3|kation glinu|Al|Al3;S|-2|anion siarczkowy|S|S-2;Fe|3|kation żelaza(III)|Fe|Fe3;Cl|-1|anion chlorkowy|Cl|Cl-1;Cu|2|kation miedzi(II)|Cu|Cu2`,
+`SO2|0|tlenek siarki(IV)|S|S4 O-2;SO3|0|tlenek siarki(VI)|S|S6 O-2;CO|0|tlenek węgla(II)|C|C2 O-2;CO2|0|tlenek węgla(IV)|C|C4 O-2;NO2|0|tlenek azotu(IV)|N|N4 O-2;N2O|0|tlenek azotu(I)|N|N1 O-2;N2O3|0|tlenek azotu(III)|N|N3 O-2;N2O5|0|tlenek azotu(V)|N|N5 O-2;P4O10|0|tlenek fosforu(V)|P|P5 O-2;Fe2O3|0|tlenek żelaza(III)|Fe|Fe3 O-2;FeO|0|tlenek żelaza(II)|Fe|Fe2 O-2;MnO2|0|tlenek manganu(IV)|Mn|Mn4 O-2;Mn2O7|0|tlenek manganu(VII)|Mn|Mn7 O-2;Cr2O3|0|tlenek chromu(III)|Cr|Cr3 O-2;CrO3|0|tlenek chromu(VI)|Cr|Cr6 O-2;Cl2O7|0|tlenek chloru(VII)|Cl|Cl7 O-2;Cu2O|0|tlenek miedzi(I)|Cu|Cu1 O-2;NH3|0|amoniak|N|N-3 H1;H2S|0|siarkowodór|S|S-2 H1;PH3|0|fosforowodór|P|P-3 H1;FeCl3|0|chlorek żelaza(III)|Fe|Fe3 Cl-1;SiO2|0|tlenek krzemu(IV)|Si|Si4 O-2`,
+`H2SO4|0|kwas siarkowy(VI)|S|H1 S6 O-2;H2SO3|0|kwas siarkowy(IV)|S|H1 S4 O-2;HNO3|0|kwas azotowy(V)|N|H1 N5 O-2;HNO2|0|kwas azotowy(III)|N|H1 N3 O-2;H3PO4|0|kwas fosforowy(V)|P|H1 P5 O-2;H2CO3|0|kwas węglowy|C|H1 C4 O-2;HClO|0|kwas chlorowy(I)|Cl|H1 Cl1 O-2;HClO3|0|kwas chlorowy(V)|Cl|H1 Cl5 O-2;HClO4|0|kwas chlorowy(VII)|Cl|H1 Cl7 O-2;KMnO4|0|manganian(VII) potasu|Mn|K1 Mn7 O-2;K2MnO4|0|manganian(VI) potasu|Mn|K1 Mn6 O-2;K2Cr2O7|0|dichromian(VI) potasu|Cr|K1 Cr6 O-2;K2CrO4|0|chromian(VI) potasu|Cr|K1 Cr6 O-2;Na2SO3|0|siarczan(IV) sodu|S|Na1 S4 O-2;CaCO3|0|węglan wapnia|C|Ca2 C4 O-2;KClO3|0|chloran(V) potasu|Cl|K1 Cl5 O-2;NaNO2|0|azotan(III) sodu|N|Na1 N3 O-2;K3PO4|0|fosforan(V) potasu|P|K1 P5 O-2`,
+`SO4|-2|anion siarczanowy(VI)|S|S6 O-2;SO3|-2|anion siarczanowy(IV)|S|S4 O-2;NO3|-1|anion azotanowy(V)|N|N5 O-2;NO2|-1|anion azotanowy(III)|N|N3 O-2;PO4|-3|anion fosforanowy(V)|P|P5 O-2;CO3|-2|anion węglanowy|C|C4 O-2;MnO4|-1|anion manganianowy(VII)|Mn|Mn7 O-2;MnO4|-2|anion manganianowy(VI)|Mn|Mn6 O-2;Cr2O7|-2|anion dichromianowy(VI)|Cr|Cr6 O-2;CrO4|-2|anion chromianowy(VI)|Cr|Cr6 O-2;NH4|1|kation amonu|N|N-3 H1;ClO3|-1|anion chloranowy(V)|Cl|Cl5 O-2;ClO|-1|anion chloranowy(I)|Cl|Cl1 O-2;HCO3|-1|anion wodorowęglanowy|C|H1 C4 O-2;HSO4|-1|anion wodorosiarczanowy(VI)|S|H1 S6 O-2`,
+`Ca(NO3)2|0|azotan(V) wapnia|N|Ca2 N5 O-2;Al2(SO4)3|0|siarczan(VI) glinu|S|Al3 S6 O-2;Mg3(PO4)2|0|fosforan(V) magnezu|P|Mg2 P5 O-2;Fe(OH)3|0|wodorotlenek żelaza(III)|Fe|Fe3 O-2 H1;Cu(OH)2|0|wodorotlenek miedzi(II)|Cu|Cu2 O-2 H1;Cr(OH)3|0|wodorotlenek chromu(III)|Cr|Cr3 O-2 H1;Ba(NO2)2|0|azotan(III) baru|N|Ba2 N3 O-2;Ca(ClO)2|0|chloran(I) wapnia|Cl|Ca2 Cl1 O-2;Ca(HCO3)2|0|wodorowęglan wapnia|C|Ca2 H1 C4 O-2`,
+`H2O2|0|nadtlenek wodoru|O|H1 O-1;Na2O2|0|nadtlenek sodu|O|Na1 O-1;BaO2|0|nadtlenek baru|O|Ba2 O-1;NaH|0|wodorek sodu|H|Na1 H-1;CaH2|0|wodorek wapnia|H|Ca2 H-1;LiH|0|wodorek litu|H|Li1 H-1;OF2|0|difluorek tlenu|O|O2 F-1`];
+const ITEMS=RAW.flatMap((g,c)=>g.split(';').map(s=>{const [f,q,name,ask,o]=s.split('|');const ox={};o.split(' ').forEach(t=>{const m=t.match(/^([A-Z][a-z]?)(-?\d+)$/);ox[m[1]]=+m[2]});return{f,q:+q,name,ask,ox,c,id:f+q}}));
+const tok=f=>[...f.matchAll(/([A-Z][a-z]?)(\d*)|(\()|\)(\d*)/g)].map(m=>m[1]?{e:m[1],n:m[2]}:m[3]?{o:1}:{z:1,n:m[4]});
+function count(f,mult=true){const r={};let grp=null;for(const t of tok(f)){if(t.o)grp={};else if(t.z){for(const e in grp)r[e]=(r[e]||0)+grp[e]*(mult?+t.n||1:1);grp=null}else{const g=grp||r;g[t.e]=(g[t.e]||0)+(+t.n||1)}}return r}
+const rom=v=>v===0?'0':(v<0?'−':'+')+['','I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV'][Math.abs(v)];
+const ar=v=>v===0?'0':(v<0?'−':'+')+Math.abs(v);
+const chg=q=>q?(Math.abs(q)>1?Math.abs(q):'')+(q<0?'−':'+'):'';
+// show: funkcja zwracająca etykietę nad symbolem
+const fx=(it,show)=>'<span class="fx">'+tok(it.f).map(t=>t.o?'<span>(</span>':t.z?`<span>)</span><sub>${t.n}</sub>`:`<span class="a ${t.e===it.ask?'q':''}"><i>${show?show(t.e):''}</i><span>${t.e}</span></span>${t.n?`<sub>${t.n}</sub>`:''}`).join('')+(it.q?`<sup>${chg(it.q)}</sup>`:'')+'</span>';
+const simple=it=>Object.keys(it.ox).length===1;
+const term=(n,v)=>(n>1?n+'·':'')+(v==='x'?'x':`(${ar(v)})`);
+function steps(it){
+  const n=count(it.f),els=Object.keys(n);
+  if(simple(it))return it.q?[`To jon z jednego atomu, więc stopień utlenienia jest równy ładunkowi: ${rom(it.q)}.`]:['To pierwiastek w stanie wolnym, niezwiązany z innym pierwiastkiem.','Stopień utlenienia wynosi 0.'];
+  const out=[];
+  if(it.f.includes('('))out.push('Policz atomy razem z nawiasem: '+els.map(e=>`${n[e]} × ${e}`).join(', ')+'.');
+  const known=els.filter(e=>e!==it.ask);
+  out.push('Znasz z reguł: '+known.map(e=>`${e} ma ${rom(it.ox[e])}`).join(', ')+'.');
+  out.push(`Zapisz sumę: ${els.map(e=>term(n[e],e===it.ask?'x':it.ox[e])).join(' + ')} = ${it.q?ar(it.q):0}`);
+  const tot=n[it.ask]*it.ox[it.ask];
+  out.push(n[it.ask]>1?`${n[it.ask]}x = ${ar(tot)}, więc x = ${ar(it.ox[it.ask])}, czyli ${it.ask} ma ${rom(it.ox[it.ask])}.`:`x = ${ar(tot)}, czyli ${it.ask} ma ${rom(tot)}.`);
+  return out}
+
+// --- rachunek ładunków
+const SHOW=['H2SO40','KMnO40','K2Cr2O70','SO4-2','NH41','Ca(NO3)20','H2O20','O20'].map(i=>ITEMS.find(x=>x.id===i));
+function draw(it){
+  [...$('pick').children].forEach((b,i)=>b.setAttribute('aria-pressed',SHOW[i]===it));
+  $('big').innerHTML=fx(it,e=>rom(it.ox[e]))+`<b>${it.name}</b>`;
+  const n=count(it.f),P=[],M=[];let p=0,m=0;
+  for(const e in n)for(let i=0;i<n[e];i++){const v=it.ox[e];if(v>0){P.push([e,v]);p+=v}if(v<0){M.push([e,-v]);m-=v}}
+  const W=Math.max(p,m);
+  const line=(A,s,k)=>`<span aria-hidden="true">${s<0?'−':'+'}</span><div class="cells" style="grid-template-columns:repeat(${W},minmax(0,1fr))">`+A.map(([e,v])=>`<span class="${s<0?'m':'p'} ${e===it.ask?'ask':''}" style="grid-column:span ${v}">${e}${v>1?' '+(s<0?'−':'+')+v:''}</span>`).join('')+(k?`<span class="left" style="grid-column:span ${k}">${W>=6&&k<2?chg(-s*k):chg(-s*k)}</span>`:'')+'</div>';
+  $('bal').innerHTML=W?line(P,1,W-p)+line(M,-1,W-m):'';
+  $('steps').innerHTML=steps(it).map(s=>`<li>${s}</li>`).join('')+(it.q&&W?`<li>Przerywana ramka to nadwyżka, której nic nie równoważy. To właśnie ładunek jonu: ${chg(it.q).replace(/^([+−])$/,'1$1')}.</li>`:'')}
+$('pick').innerHTML=SHOW.map((it,i)=>`<button data-i="${i}">${fx(it)}</button>`).join('');
+$('pick').onclick=e=>{const b=e.target.closest('button');if(b)draw(SHOW[b.dataset.i])};
+draw(SHOW[0]);
+
+// --- pytania kontrolne w rozdziale „Od zera”
+const CHK=[
+['Atom oddał 2 elektrony. Jaki ma teraz ładunek?',['+2','−2','0'],0,'Elektrony są ujemne. Stracił dwa minusy, więc jest na plusie: +2.'],
+['Ile atomów tlenu jest w Ca(NO₃)₂?',['3','5','6'],2,'W nawiasie są 3 tleny, a dwójka za nawiasem je podwaja: 6.'],
+['Jaki stopień utlenienia ma azot w N₂?',['0','−III','+II'],0,'Dwa takie same atomy ciągną równie mocno, więc jest remis: 0.'],
+['Ile wynosi suma stopni utlenienia w jonie NO₃⁻?',['0','−1','−3'],1,'Suma w jonie równa się jego ładunkowi. Sam minus u góry oznacza −1.'],
+['Jaki stopień utlenienia ma siarka w SO₂?',['+II','−IV','+IV'],2,'Dwa tleny to 2 × (−2) = −4. Do zera brakuje +4, więc siarka ma +IV.']];
+$('chk').innerHTML=CHK.map((c,i)=>`<div class="chk"><p>${c[0]}</p><div class="row">${c[1].map((o,k)=>`<button data-q="${i}" data-k="${k}">${o}</button>`).join('')}</div><p class="out" aria-live="polite"></p></div>`).join('');
+$('chk').onclick=e=>{const b=e.target.closest('button');if(!b)return;const c=CHK[b.dataset.q],ok=+b.dataset.k===c[2];
+  for(const k of b.parentNode.children)k.className='';b.className=ok?'good':'wrong';
+  b.closest('.chk').querySelector('.out').textContent=(ok?'Dobrze. ':'Jeszcze nie. ')+c[3]};
+
+// --- typowe błędy: każda zła odpowiedź ma swoją przyczynę
+function mistakes(it){
+  const x=it.ox[it.ask],n=count(it.f),N=n[it.ask],out=[];
+  const add=(v,t)=>{if(Number.isInteger(v)&&v!==x&&Math.abs(v)<=14&&!out.some(o=>o.v===v))out.push({v,t})};
+  if(simple(it)){
+    if(it.q){add(-x,'Zmieniony znak. Stopień utlenienia ma ten sam znak co ładunek jonu.');add(0,'Zero ma tylko pierwiastek w stanie wolnym. Tu jest jon, więc liczy się jego ładunek.')}
+    else{const t={O:-2,Fe:3,Cl:-1,S:-2,P:5}[it.ask];add(t,`${it.ask} może mieć ${rom(t)} w związkach. Tu nie ma innego pierwiastka, więc stopień wynosi 0.`);const k=+tok(it.f)[0].n;if(k)add(k,'Indeks dolny mówi, ile jest atomów. Nie jest stopniem utlenienia.')}
+  }else{
+    const sum=(o,q)=>{let s=q;for(const e in n)if(e!==it.ask)s-=(o[e]??n[e])*it.ox[e];return s};
+    if(it.c===5){const d=it.ask==='O'?-2:1;add(d,`To wartość typowa, ale ten związek jest wyjątkiem. Zacznij od ${it.ox.F?'fluoru':it.ox.H===1?'wodoru':'metalu'} i policz sumę.`)}
+    if(N>1)add(x*N,`To suma dla ${N} atomów ${it.ask}. Podziel ją przez ${N}.`);
+    if(it.q){add(sum({},0)/N,`Suma przyrównana do 0. To jon, więc suma ma wynosić ${ar(it.q)}.`);add(it.q,'To ładunek całego jonu, a nie stopień utlenienia jednego atomu.')}
+    if(it.f.includes('(')){const k=count(it.f,false);add(sum(k,0)/k[it.ask],'Pominięty indeks za nawiasem. Mnoży on wszystko, co jest w środku.')}
+    add(-x,'Dobra liczba, zły znak. Sprawdź, czy po zsumowaniu wychodzi '+(it.q?ar(it.q):0)+'.');
+    for(const e in n)if(e!==it.ask&&n[e]>1)add(sum({[e]:1},it.q)/N,`Policzony tylko jeden atom ${e}, a jest ich ${n[e]}.`);
+  }
+  for(const d of [1,-1,2,-2,3])if(out.length<3)add(x+d,simple(it)?(it.q?'Tu nic nie liczysz. Przepisz ładunek jonu.':'Tu nic nie liczysz. Pierwiastek w stanie wolnym ma zawsze 0.'):'Błąd w rachunku. Porównaj swoją sumę z tą poniżej.');
+  return out.slice(0,3)}
+
+// --- postęp
+const KEY='chem2_stopnie_utlenienia';let S={lv:CATS.map(()=>0),n:0};
+try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&Array.isArray(j.lv)&&j.lv.length===CATS.length)S=j}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let only=-1,cur=null,recent=[],back=[];
+function levels(){$('lvls').innerHTML=[`<button class="lv" data-c="-1" aria-pressed="${only<0}">Wszystko razem</button>`,...CATS.map((c,i)=>`<button class="lv" data-c="${i}" aria-pressed="${only===i}"><span>${c}<b>${Math.round(S.lv[i])}%</b></span><u><s style="width:${S.lv[i]}%"></s></u></button>`)].join('')}
+$('lvls').onclick=e=>{const b=e.target.closest('button');if(b){only=+b.dataset.c;levels();next()}};
+function next(){
+  back.forEach(b=>b.w--);
+  const r=back.findIndex(b=>b.w<=0&&(only<0||b.it.c===only));
+  if(r>=0)cur=back.splice(r,1)[0].it;
+  else{let c=only;if(c<0){const w=S.lv.map(l=>115-l);let t=Math.random()*w.reduce((a,b)=>a+b);c=w.findIndex(v=>(t-=v)<0);if(c<0)c=0}
+    const pool=ITEMS.filter(i=>i.c===c),fresh=pool.filter(i=>!recent.includes(i.id));cur=shuf(fresh.length?fresh:pool)[0]}
+  recent=[...recent,cur.id].slice(-12);
+  const it=cur,bad=mistakes(it);
+  $('task').innerHTML=`<h3>Jaki stopień utlenienia ma ${it.ask}?</h3>`+fx(it,e=>e===it.ask?'?':'');
+  $('ans').innerHTML=[{v:it.ox[it.ask]},...bad].sort((a,b)=>a.v-b.v).map(o=>`<button data-v="${o.v}">${rom(o.v)}</button>`).join('');
+  $('fb').innerHTML='';
+  $('ans').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
+    const v=+b.dataset.v,x=it.ox[it.ask],ok=v===x;
+    for(const k of $('ans').children){k.disabled=true;if(+k.dataset.v===x)k.className='good';else if(k===b)k.className='wrong'}
+    S.n++;S.lv[it.c]=ok?S.lv[it.c]+(100-S.lv[it.c])/4:S.lv[it.c]*.78;save();levels();
+    if(!ok)back.push({it,w:3});
+    $('task').innerHTML=`<h3>${it.name}</h3>`+fx(it,e=>rom(it.ox[e]));
+    $('fb').innerHTML=`<div class="fb ${ok?'y':'n'}"><p><b>${ok?'Dobrze.':bad.find(o=>o.v===v).t}</b></p><ol>${steps(it).map(s=>`<li>${s}</li>`).join('')}</ol></div><button class="go" id="nx" style="margin-top:14px">Następny wzór</button>`;
+    $('nx').onclick=next;$('nx').focus({preventScroll:true})}}
+let arm=0;$('reset').onclick=()=>{if(!arm){arm=1;$('reset').textContent='Na pewno? Kliknij jeszcze raz';setTimeout(()=>{arm=0;$('reset').textContent='Wyzeruj postęp'},4000);return}arm=0;S={lv:CATS.map(()=>0),n:0};back=[];save();levels();$('reset').textContent='Wyzeruj postęp'};
+levels();next();
+
+// --- kartkówka
+const TH=[
+['Stopień utlenienia to:',['umowny ładunek atomu','liczba atomów w cząsteczce','liczba elektronów atomu'],'To ładunek, jaki miałby atom, gdyby wszystkie wiązania były jonowe.'],
+['Suma stopni utlenienia wszystkich atomów w jonie złożonym jest równa:',['ładunkowi jonu','zawsze zeru','liczbie atomów w jonie'],'W jonie suma to jego ładunek. Zero jest w obojętnej cząsteczce.'],
+['Tlen ma stopień utlenienia −I w:',['nadtlenkach','tlenkach metali','kwasach tlenowych'],'Nadtlenki, np. H₂O₂ i Na₂O₂. W tlenkach i kwasach tlenowych tlen ma −II.'],
+['Wodór ma stopień utlenienia −I w:',['wodorkach metali','kwasach','wodzie'],'Wodorki metali, np. NaH i CaH₂.']];
+let Q=[],T=[],done=false;
+const VAL=[7,6,5,4,3,2,1,0,-1,-2,-3,-4];
+function make(){done=false;$('score').innerHTML='';$('check').disabled=false;const used=new Set();
+  Q=[0,1,1,1,2,2,3,3,4,5].map(c=>{const it=shuf(ITEMS.filter(i=>i.c===c&&!used.has(i.id)))[0];used.add(it.id);return it});T=shuf(TH).slice(0,2);
+  $('quiz').innerHTML=T.map((t,i)=>`<div class="t" id="th${i}"><label for="h${i}">${t[0]}</label><select id="h${i}"><option value="">wybierz</option>${shuf(t[1].map((o,k)=>`<option value="${k}">${o}</option>`)).join('')}</select><p class="res"></p></div>`).join('')+
+  Q.map((it,i)=>`<div class="t" id="tq${i}"><div>${fx({...it,ask:''})}</div><div class="row">${Object.keys(count(it.f)).map(e=>`<label>${e}<select id="q${i}${e}" data-e="${e}"><option value="">?</option>${VAL.map(v=>`<option value="${v}">${rom(v)}</option>`).join('')}</select></label>`).join('')}</div><p class="res"></p></div>`).join('')}
+$('check').onclick=()=>{if(done)return;done=true;$('check').disabled=true;let s=0;const weak=new Set();
+  const mark=(id,ok,txt)=>{const d=$(id);d.classList.add(ok?'y':'n');d.querySelector('.res').innerHTML=(ok?'<b>1 pkt.</b> ':'<b>0 pkt.</b> ')+txt;if(ok)s++};
+  T.forEach((t,i)=>{mark('th'+i,$('h'+i).value==='0',t[2])});
+  Q.forEach((it,i)=>{const ok=[...$('tq'+i).querySelectorAll('select')].every(x=>x.value!==''&&+x.value===it.ox[x.dataset.e]);if(!ok)weak.add(it.c);
+    mark('tq'+i,ok,`${it.name}: ${Object.keys(count(it.f)).map(e=>e+'\u00a0'+rom(it.ox[e])).join(', ')}.`+(ok?'':' '+steps(it).slice(simple(it)?0:-2).join('. ').replace('..','.')))});
+  $('quiz').querySelectorAll('select').forEach(x=>x.disabled=true);
+  $('score').innerHTML=`<b>${s} / 12 pkt</b>${Math.round(s/12*100)}%. `+(weak.size?'Wróć w treningu do: '+[...weak].map(c=>CATS[c].toLowerCase()).join(', ')+'.':s===12?'Komplet. Umiesz to.':'Wzory bezbłędnie. Powtórz definicje w regułach.');
+  $('score').scrollIntoView?.({block:'center'})};
+$('again').onclick=()=>{make();$('kartkowka').scrollIntoView?.()};
+make();
+
+// --- opisy pierwiastków
+// symbol|nazwa|odmiana|nr|masa|grupa|okres|rodzaj|elektroujemność|elektrony zewnętrzne|stopnie|opis
+const EL={};`H|wodór|wodoru wodorowi wodorem wodory wodorów|1|1,0|1|1|niemetal, gaz|2,2|1|+I, w wodorkach metali −I|Najlżejszy pierwiastek. Wchodzi w skład wody i kwasów.
+Li|lit|litu litem|3|6,9|1|2|metal|1,0|1|+I|Miękki, lekki metal. Używany w bateriach.
+C|węgiel|węgla węglem|6|12,0|14|2|niemetal, ciało stałe|2,6|4|od −IV do +IV|Z niego są diament i grafit w ołówku.
+N|azot|azotu azotem|7|14,0|15|2|niemetal, gaz|3,0|5|od −III do +V|Stanowi około 78% powietrza.
+O|tlen|tlenu tlenowi tlenem tleny tlenów|8|16,0|16|2|niemetal, gaz|3,4|6|−II, w nadtlenkach −I, w OF₂ +II|Gaz, którym oddychamy. Około 21% powietrza.
+F|fluor|fluoru fluorem fluory|9|19,0|17|2|niemetal, gaz|4,0|7|−I|Najmocniej ze wszystkich przyciąga elektrony.
+Na|sód|sodu sodowi sodem|11|23,0|1|3|metal|0,9|1|+I|Miękki metal, gwałtownie reaguje z wodą. Składnik soli kuchennej.
+Mg|magnez|magnezu magnezem|12|24,3|2|3|metal|1,3|2|+II|Lekki metal, pali się oślepiająco białym światłem.
+Al|glin|glinu glinem|13|27,0|13|3|metal|1,6|3|+III|Potocznie aluminium: folia, puszki, samoloty.
+Si|krzem|krzemu krzemem|14|28,1|14|3|półmetal, ciało stałe|1,9|4|najczęściej +IV|Składnik piasku i szkła, podstawa elektroniki.
+P|fosfor|fosforu fosforem|15|31,0|15|3|niemetal, ciało stałe|2,2|5|−III, +III, +V|Odmiana biała świeci w ciemności i jest silnie trująca.
+S|siarka|siarki siarkę siarką siarce|16|32,1|16|3|niemetal, ciało stałe|2,6|6|−II, +IV, +VI|Żółta i krucha.
+Cl|chlor|chloru chlorem chlorowi|17|35,5|17|3|niemetal, gaz|3,2|7|−I, z tlenem też +I, +III, +V, +VII|Żółtozielony, trujący gaz.
+K|potas|potasu potasem|19|39,1|1|4|metal|0,8|1|+I|Miękki metal, bardzo gwałtownie reaguje z wodą.
+Ca|wapń|wapnia wapniem|20|40,1|2|4|metal|1,0|2|+II|Jego związki budują kości, kredę i wapienie.
+Cr|chrom|chromu chromem|24|52,0|6|4|metal||6|+II, +III, +VI|Błyszczący metal, składnik stali nierdzewnej.
+Mn|mangan|manganu manganem|25|54,9|7|4|metal||7|+II, +IV, +VI, +VII|Jego związki mają różne kolory, zależnie od stopnia utlenienia.
+Fe|żelazo|żelaza żelazu żelazem|26|55,8|8|4|metal||8|+II, +III|Główny składnik stali. Rdzewieje.
+Cu|miedź|miedzi miedzią|29|63,5|11|4|metal||11|+I, +II|Czerwonawy metal, świetnie przewodzi prąd.
+Br|brom|bromu bromem|35|79,9|17|4|niemetal, ciecz|3,0|7|−I, z tlenem też dodatnie|Brunatna, trująca ciecz.
+I|jod|jodu jodem|53|126,9|17|5|niemetal, ciało stałe|2,7|7|−I, z tlenem też dodatnie|Ciemne, błyszczące kryształy. Potrzebny tarczycy.
+Ba|bar|baru barem|56|137,3|2|6|metal|0,9|2|+II|Jego związki barwią płomień na zielono.`.split('\n').forEach(l=>{const a=l.split('|');EL[a[0]]=a});
+const EN={Cr:'1,7',Mn:'1,6',Fe:'1,8',Cu:'1,9'},NAME={};
+for(const k in EL){if(EN[k])EL[k][8]=EN[k];[EL[k][1],...EL[k][2].split(' ')].forEach(w=>{NAME[w]=k;NAME[w[0].toUpperCase()+w.slice(1)]=k})}
+const met=k=>EL[k][7]==='metal'?'met':'';
+// samo „I” w tekście to jedynka rzymska, dlatego jod jest rozpoznawany tylko po nazwie
+const SYM='(?:'+Object.keys(EL).filter(k=>k!=='I').sort((a,b)=>b.length-a.length).join('|')+')';
+const FIND=new RegExp('(?<![\\p{L}])(?:\\(?'+SYM+'[₀-₉]*\\)?[₀-₉]*)+(?![\\p{L}])|(?<![\\p{L}])(?:'+Object.keys(NAME).sort((a,b)=>b.length-a.length).join('|')+')(?![\\p{L}])','gu');
+const ONE=new RegExp(SYM,'g');
+const OFF='script,style,select,button,nav,dfn,svg,#tip,#els,#quiz .fx,#quiz label';
+function tag(root){
+  if(root.nodeType!==1||root.closest(OFF))return;
+  root.querySelectorAll('svg .s').forEach(t=>{if(EL[t.textContent])t.dataset.el=t.textContent});
+  const w=document.createTreeWalker(root,4),L=[];while(w.nextNode())if(!w.currentNode.parentNode.closest(OFF))L.push(w.currentNode);
+  for(const n of L){const t=n.data;if(t.search(FIND)<0)continue;
+    const h=document.createElement('template');
+    const esc=x=>x.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+    let o='',p=0;for(const m of t.matchAll(FIND)){o+=esc(t.slice(p,m.index))+(NAME[m[0]]?`<dfn class="nz" data-el="${NAME[m[0]]}">${m[0]}</dfn>`:m[0].replace(ONE,k=>`<dfn class="sy ${met(k)}" data-el="${k}">${k}</dfn>`));p=m.index+m[0].length}
+    h.innerHTML=o+esc(t.slice(p));n.replaceWith(h.content)}}
+$('els').innerHTML=Object.keys(EL).map(k=>`<button data-el="${k}" aria-describedby="tip"><b class="${met(k)}">${k}</b>${EL[k][1]}</button>`).join('');
+tag(document.body);
+const seen=new MutationObserver(ms=>{const R=new Set();for(const m of ms)if(m.addedNodes.length&&m.target.isConnected)R.add(m.target);R.forEach(tag);seen.takeRecords()});
+seen.observe(document.body,{childList:true,subtree:true});
+const tip=$('tip');let on=null;
+function hide(){tip.hidden=true;on=null}
+function show(t){const a=EL[t.dataset.el];on=t;
+  tip.innerHTML=`<header><b class="${met(a[0])}">${a[0]}</b><div><strong>${a[1]}</strong>${a[7]}</div></header><table><tr><td>Liczba atomowa</td><td>${a[3]}</td></tr><tr><td>Masa atomowa</td><td>${a[4]} u</td></tr><tr><td>Miejsce w układzie</td><td>grupa ${a[5]}, okres ${a[6]}</td></tr><tr><td>Elektrony walencyjne</td><td>${a[9]}</td></tr><tr><td>Elektroujemność</td><td>${a[8]}</td></tr><tr><td>Typowe stopnie utlenienia</td><td>${a[10]}</td></tr></table><p>${a[11]}</p>`;
+  tip.hidden=false;const r=t.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;
+  tip.style.left=Math.max(12,Math.min(innerWidth-w-12,r.left+r.width/2-w/2))+'px';
+  tip.style.top=(r.bottom+h+10<innerHeight?r.bottom+8:Math.max(8,r.top-h-8))+'px'}
+const hit=e=>e.target.closest?.('[data-el]');
+document.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const t=hit(e);t?show(t):hide()});
+document.addEventListener('click',e=>{const t=hit(e);if(!t)hide();else if(t!==on||tip.hidden)show(t)});
+document.addEventListener('focusin',e=>{const t=hit(e);if(t&&t.matches(':focus-visible'))show(t)});
+document.addEventListener('focusout',hide);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')hide()});
+addEventListener('scroll',hide,{passive:true});
+window.__t={ITEMS,count,mistakes,steps};
+}
+</script>
+</body>
+</html>
